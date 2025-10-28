@@ -1,0 +1,43 @@
+# ===== Node / Backend =====
+backend/node_modules/
+backend/.env
+backend/dist/
+backend/logs/
+backend/temp/
+backend/debug.log
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+
+# ===== React / Frontend =====
+frontend/node_modules/
+frontend/.env
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# ===== System / IDE =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===== OS & Misc =====
+*.log
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ===== Coverage / Testing =====
+coverage/
+*.lcov
+
+# ===== Optional =====
+package-lock.json
+yarn.lock
