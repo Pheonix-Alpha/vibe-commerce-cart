@@ -70,8 +70,8 @@ cart-app/
 
 ⚡ Setup Instructions
 1️⃣ Clone the repo
-git clone https://github.com/<your-username>/mern-cart-app.git
-cd mern-cart-app
+git clone https://github.com/Pheonix-Alpha/vibe-commerce-cart.git
+cd vibe-commerce-cart
 
 2️⃣ Setup Backend
 cd backend
