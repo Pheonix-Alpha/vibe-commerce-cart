@@ -1,90 +1,162 @@
-Vibe Commerce — Mock E-Commerce Cart
+A full-stack shopping cart web app built using MongoDB, Express, React, and Node.js.
+It uses a mock user system, real-time cart persistence, and data from the FakeStore API.
+Responsive, clean UI — built for learning and showcasing full-stack skills.
 
-A full-stack shopping cart web app built for the Vibe Commerce screening assignment.
-It simulates basic e-commerce flows — product listing, add/remove cart items, total calculation, and mock checkout.
-No real payments or user authentication involved.
+🚀 Features
+🖥️ Frontend (React)
 
-🚀 Tech Stack
+Fetches products from FakeStore API
 
-Frontend: React (Vite / CRA)
-Backend: Node.js + Express
-Database: In-memory (Mock)
-API Type: REST
-Data Source: Fake Store API
+Add / remove / update cart items instantly
 
-📦 Features
-🧠 Backend (Node + Express)
+Checkout form with order summary
 
-GET /api/products → fetch 5–10 products from Fake Store API
+Responsive modern UI using CSS
 
-GET /api/cart → return current cart items + total
+Toast notifications via react-toastify
 
-POST /api/cart → add or update { productId, qty }
+⚙️ Backend (Node.js + Express)
 
-DELETE /api/cart/:id → remove product from cart
+RESTful APIs for products, cart, and orders
 
-POST /api/checkout → mock checkout (returns total + timestamp)
+MongoDB persistence using Mongoose
 
-💻 Frontend (React)
+Mock authentication (req.user = demo user)
 
-Product Grid: displays all products with name, image, price, and add-to-cart buttons
+Robust error handling and schema validation
 
-Cart Page: shows cart items, quantities, total, and remove/update options
+Supports checkout (moves cart → order)
 
-Checkout Page: collects user name & email, displays mock receipt
+💾 Database (MongoDB)
 
-Responsive UI: navbar changes based on route; mobile-friendly layout
+Collections:
 
-Toasts: interactive success/error messages (via react-toastify)
+carts — stores user carts and total
 
-🧩 Folder Structure
-vibe-commerce-cart/
+orders — stores completed orders
+
+Schema validation ensures clean, consistent data
+
+🧩 Tech Stack
+Layer	Tech
+Frontend	React, Axios, React Router, React Toastify
+Backend	Node.js, Express.js, Axios
+Database	MongoDB (via Mongoose)
+Styling	CSS3 (custom responsive design)
+API	FakeStore API
+📂 Project Structure
+cart-app/
 │
 ├── backend/
 │   ├── server.js
+│   ├── .env
 │   ├── package.json
-│   └── (optional models/, routes/)
+│   └── (node_modules/)
 │
 ├── frontend/
 │   ├── src/
+│   │   ├── App.js
+│   │   ├── App.css
+│   │   ├── api.js
 │   │   ├── components/
 │   │   │   ├── ProductList.jsx
 │   │   │   ├── Cart.jsx
 │   │   │   └── Checkout.jsx
-│   │   ├── api.js
-│   │   ├── App.jsx
-│   │   └── App.css
-│   └── package.json
+│   ├── public/
+│   ├── package.json
+│   └── (node_modules/)
 │
 └── README.md
 
-⚙️ Setup Instructions
-1️⃣ Clone Repo
-git clone https://github.com/<your-username>/vibe-commerce-cart.git
-cd vibe-commerce-cart
+⚡ Setup Instructions
+1️⃣ Clone the repo
+git clone https://github.com/<your-username>/mern-cart-app.git
+cd mern-cart-app
 
-2️⃣ Backend Setup
+2️⃣ Setup Backend
 cd backend
 npm install
-npm start
 
 
-Backend runs on: http://localhost:5000
+Create a .env file in the backend/ directory:
 
-3️⃣ Frontend Setup
+PORT=5000
+MONGO_URI=mongodb+srv://<your-connection-string>
+
+
+Run backend server:
+
+node server.js
+
+
+You should see:
+
+✅ MongoDB connected
+✅ Server running on http://localhost:5000
+
+3️⃣ Setup Frontend
 cd ../frontend
 npm install
 npm start
 
 
-Frontend runs on: http://localhost:3000
+Frontend runs on:
+👉 http://localhost:3000
 
-🧠 How It Works
+Backend runs on:
+👉 http://localhost:5000
 
-The frontend calls /api/products to fetch products from Fake Store API.
+🌐 API Endpoints Summary
+Endpoint	Method	Description
+/api/products	GET	Fetch all products
+/api/cart	GET	Get current user cart
+/api/cart	POST	Add/update item in cart
+/api/cart/:id	DELETE	Remove item from cart
+/api/checkout	POST	Checkout and create order
+/api/orders	GET	Get all user orders
+🧠 Learning Goals
 
-The user can add, remove, or update product quantities.
+This project demonstrates:
 
-The backend maintains a mock in-memory cart.
+Connecting React frontend with Express backend
 
-On checkout, it returns a simple receipt (total amount + timestamp).
+Handling async API calls and state updates
+
+CRUD operations with MongoDB using Mongoose
+
+RESTful API design
+
+Responsive UI and state management
+
+📸 Screenshots
+
+<h2 align="center">📸 Screenshots</h2>
+
+<p align="center">
+  <img src="/frontend/public/home.png" alt="Home Page" width="300" style="margin: 10px;"/>
+  <img src="/frontend/public/cart.png" alt="Cart Page" width="300" style="margin: 10px;"/>
+  <img src="/frontend/public/checkout.png" alt="Checkout Page" width="300" style="margin: 10px;"/>
+  <img src="/frontend/public/recipt.png" alt="receipt Page" width="300" style="margin: 10px;"/>
+  <img src="/frontend/public/entry.png" alt="receipt Page" width="300" style="margin: 10px;"/>
+  <img src="/frontend/public/document.png" alt="receipt Page" width="300" style="margin: 10px;"/>
+</p>
+
+	
+	
+
+
+
+🧾 Future Improvements
+
+🔐 Add real authentication (JWT)
+
+🧍 Multi-user carts
+
+💳 Integrate payment gateway (Stripe)
+
+🌈 Add product filters and sorting
+
+🖼️ Product details page
+
+👨‍💻 Author
+

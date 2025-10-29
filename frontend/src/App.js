@@ -8,18 +8,38 @@ import "./App.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-// ✅ Navbar Component (conditionally shows links)
 const Navbar = () => {
   const location = useLocation();
 
   return (
     <nav className="navbar">
-      {location.pathname === "/" && <Link to="/cart">Cart</Link>}
-      {location.pathname === "/cart" && <Link to="/">Home</Link>}
-      {location.pathname === "/checkout" && <Link to="/">Home</Link>}
+      <div className="navbar-left">
+        <Link to="/" className="brand">
+           <span className="brand-name">🛍️ MiniStore</span>
+        </Link>
+      </div>
+
+      <div className="navbar-right">
+        {location.pathname === "/" && (
+          <Link to="/cart" className="cart-btn">
+             Cart
+          </Link>
+        )}
+        {location.pathname === "/cart" && (
+          <Link to="/" className="cart-btn">
+             Home
+          </Link>
+        )}
+        {location.pathname === "/checkout" && (
+          <Link to="/" className="cart-btn">
+             Home
+          </Link>
+        )}
+      </div>
     </nav>
   );
 };
+
 
 function App() {
   const [reload, setReload] = useState(false);
@@ -38,13 +58,14 @@ function App() {
     <Router>
       <Navbar />
 
-      <Routes>
-        <Route path="/" element={<ProductList onAddToCart={handleAddToCart} />} />
-        <Route path="/cart" element={<Cart onCheckout={() => (window.location = "/checkout")} />} />
-        <Route path="/checkout" element={<Checkout />} />
-      </Routes>
+      <main className="main-container">
+        <Routes>
+          <Route path="/" element={<ProductList onAddToCart={handleAddToCart} />} />
+          <Route path="/cart" element={<Cart onCheckout={() => (window.location = "/checkout")} />} />
+          <Route path="/checkout" element={<Checkout />} />
+        </Routes>
+      </main>
 
-      {/* 🔔 Toasts for all notifications */}
       <ToastContainer position="top-right" autoClose={2500} />
     </Router>
   );

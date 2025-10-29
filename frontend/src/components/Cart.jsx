@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import api from "../api";
 import { toast } from "react-toastify";
 
-
 const Cart = ({ onCheckout }) => {
   const [cart, setCart] = useState({ items: [], total: 0 });
 
@@ -12,7 +11,7 @@ const Cart = ({ onCheckout }) => {
       const res = await api.get("/cart");
       setCart(res.data);
     } catch (err) {
-       toast.error("Error loading cart 😢");
+      toast.error("Error loading cart 😢");
     }
   };
 
@@ -20,29 +19,29 @@ const Cart = ({ onCheckout }) => {
     loadCart();
   }, []);
 
- const removeItem = async (id) => {
-  try {
-    await api.delete(`/cart/${id}`);
-    toast.info("Item removed 🗑️");
-    loadCart();
-  } catch (err) {
-    toast.error("Failed to remove item");
-  }
-};
-
-const updateQty = async (productId, newQty) => {
-  try {
-    if (newQty < 1) {
-      await removeItem(productId);
-      return;
+  const removeItem = async (productId) => {
+    try {
+      await api.delete(`/cart/${productId}`);
+      toast.info("Item removed 🗑️");
+      loadCart();
+    } catch (err) {
+      toast.error("Failed to remove item");
     }
-    await api.post("/cart", { productId, qty: newQty });
-    loadCart();
-    toast.success("Quantity updated ✅");
-  } catch (err) {
-    toast.error("Failed to update quantity");
-  }
-};
+  };
+
+  const updateQty = async (productId, newQty) => {
+    try {
+      if (newQty < 1) {
+        await removeItem(productId);
+        return;
+      }
+      await api.post("/cart", { productId, qty: newQty });
+      loadCart();
+      toast.success("Quantity updated ✅");
+    } catch (err) {
+      toast.error("Failed to update quantity");
+    }
+  };
 
   return (
     <div className="cart-container">
@@ -52,10 +51,28 @@ const updateQty = async (productId, newQty) => {
         <p>Your cart is empty 🛒</p>
       ) : (
         cart.items.map((item) => (
-          <div className="cart-item" key={item.id}>
-            <span>
-              {item.name} (${item.price})
-            </span>
+          <div
+            className="cart-item"
+            key={item.productId}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              borderBottom: "1px solid #ccc",
+              padding: "10px 0",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <img
+                src={item.image}
+                alt={item.name}
+                style={{ width: "50px", height: "50px", objectFit: "contain" }}
+              />
+              <span>
+                {item.name} (${item.price.toFixed(2)})
+              </span>
+            </div>
+
             <div
               style={{
                 display: "flex",
@@ -63,19 +80,25 @@ const updateQty = async (productId, newQty) => {
                 gap: "10px",
               }}
             >
-              <button onClick={() => updateQty(item.id, item.qty - 1)}>-</button>
+              <button onClick={() => updateQty(item.productId, item.qty - 1)}>
+                -
+              </button>
               <span>{item.qty}</span>
-              <button onClick={() => updateQty(item.id, item.qty + 1)}>+</button>
-              <button onClick={() => removeItem(item.id)}>Remove</button>
+              <button onClick={() => updateQty(item.productId, item.qty + 1)}>
+                +
+              </button>
+              <button onClick={() => removeItem(item.productId)}>Remove</button>
             </div>
           </div>
         ))
       )}
 
-      <h3>Total: ${cart.total}</h3>
+      <h3 style={{ marginTop: "20px" }}>Total: ${cart.total.toFixed(2)}</h3>
 
       {cart.items.length > 0 && (
-        <button onClick={onCheckout}>Checkout</button>
+        <button onClick={onCheckout} className="checkout-btn">
+          Checkout
+        </button>
       )}
     </div>
   );
